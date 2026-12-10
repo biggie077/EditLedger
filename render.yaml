@@ -1,0 +1,14 @@
+# One-click deploy on Render: New > Blueprint > point at this repository.
+services:
+  - type: web
+    name: editledger
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: EDITLEDGER_DB
+        value: /tmp/editledger.db # free plan has no persistent disk; attach one and point this at it for durability
+      - key: EDITLEDGER_TRUST_PROXY
+        value: "1"
+      - key: EDITLEDGER_CREATE_LIMIT_PER_MINUTE
+        value: "20"

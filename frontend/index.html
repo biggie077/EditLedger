@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EditLedger</title>
+<meta name="claude:search" content="EditLedger is a dashboard for a transactional file-edit engine used by AI coding agents. You run a scripted two-agent demo, then inspect each edit transaction, its match strategy, diffs, blocked commits and conflicts, try your own edits and roll back to any checkpoint. It looks like a developer tool with a sky-blue header band, a ledger list and a code diff viewer, similar to a git history or CI dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="5" fill="currentColor"/><path d="M9 12h9M9 16h14M9 20h6" stroke="var(--sky)" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="20" r="3" fill="var(--accent)"/></svg>
+    <span>EditLedger</span>
+  </div>
+  <p class="tagline">Atomic, validated, rollback-safe file edits for AI coding agents</p>
+  <span class="mode" id="mode"></span>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-inner" id="hero-inner">
+    <div class="intro">
+      <h1>Coding agents break files. EditLedger makes every edit a transaction.</h1>
+      <p>Agents describe edits as "find this text, replace it with that". When the text is slightly off, edits fail or land in the wrong place; when two agents work at once, one silently overwrites the other. EditLedger applies each batch of edits all-or-nothing: it recovers drifted matches, refuses to guess, blocks commits that break syntax, rebases concurrent work and keeps a checkpoint you can restore.</p>
+      <div class="cta">
+        <button class="btn primary" id="run-demo" disabled>Loading engine…</button>
+        <span class="progress" id="progress" role="status"></span>
+      </div>
+    </div>
+    <ol class="how">
+      <li><b>Agent sends a batch</b><span>search/replace, create, write or delete, plus the checkpoint it was looking at</span></li>
+      <li><b>Engine plans it</b><span>exact → whitespace → re-indent → fuzzy matching, conflict checks, syntax gates</span></li>
+      <li><b>All or nothing</b><span>a new checkpoint, or a structured rejection the agent can act on</span></li>
+    </ol>
+  </div>
+</section>
+
+<main class="workspace" id="workspace" hidden>
+  <aside class="ledger">
+    <div class="pane-head">
+      <h2>Agent ledger</h2>
+      <span class="muted" id="ws-name"></span>
+    </div>
+    <ol class="ledger-list" id="ledger"></ol>
+  </aside>
+  <section class="detail">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="details" aria-selected="true">Details</button>
+      <button role="tab" data-tab="files" aria-selected="false">Files</button>
+      <button role="tab" data-tab="try" aria-selected="false">Try an edit</button>
+    </nav>
+    <div id="panel" class="panel"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<footer class="foot">
+  <span>EditLedger · FastAPI + SQLite engine</span>
+  <span id="foot-note"></span>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
